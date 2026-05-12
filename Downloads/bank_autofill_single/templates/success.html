@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Successful</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.10);
+      width: 100%;
+      max-width: 440px;
+      padding: 40px 36px;
+      text-align: center;
+    }
+
+    .icon-wrap {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: #d1fae5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .icon-wrap svg { width: 36px; height: 36px; }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #064e3b;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: #6b7280;
+      font-size: .9rem;
+      margin-bottom: 28px;
+    }
+
+    .detail-box {
+      background: #f9fafb;
+      border-radius: 10px;
+      padding: 18px 20px;
+      text-align: left;
+      margin-bottom: 24px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      font-size: .88rem;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .detail-row:last-child { border-bottom: none; }
+
+    .detail-row .label { color: #6b7280; }
+    .detail-row .value { font-weight: 600; color: #111827; }
+    .detail-row .amount-val { color: #059669; font-size: 1rem; font-weight: 800; }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #d1fae5;
+      color: #065f46;
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .btn-home {
+      display: inline-block;
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #6c3ff5 0%, #4b2ecf 100%);
+      color: #fff;
+      font-size: .95rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: .3px;
+      transition: opacity .2s;
+    }
+
+    .btn-home:hover { opacity: .9; }
+
+    .footer-note {
+      margin-top: 16px;
+      font-size: .78rem;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+        <polyline points="22 4 12 14.01 9 11.01"/>
+      </svg>
+    </div>
+
+    <h1>Payment Successful</h1>
+    <p class="subtitle">Your transaction has been completed.</p>
+
+    <div class="detail-box">
+      <div class="detail-row">
+        <span class="label">Status</span>
+        <span class="status-badge">
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="12"/></svg>
+          {{ payment_status | upper }}
+        </span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Transaction ID</span>
+        <span class="value">{{ txnid }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">EasePay ID</span>
+        <span class="value">{{ easepayid }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Amount Paid</span>
+        <span class="amount-val">₹{{ amount }}</span>
+      </div>
+    </div>
+
+    <a href="/" class="btn-home">Make Another Payment</a>
+
+    <p class="footer-note">A confirmation will be sent to your registered email.</p>
+  </div>
+</body>
+</html>

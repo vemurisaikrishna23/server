@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Payment | EaseBuzz</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.10);
+      width: 100%;
+      max-width: 480px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #6c3ff5 0%, #4b2ecf 100%);
+      padding: 28px 32px;
+      color: #fff;
+    }
+
+    .card-header .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .card-header .brand svg {
+      width: 32px; height: 32px;
+    }
+
+    .card-header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .card-header p {
+      font-size: .85rem;
+      opacity: .82;
+    }
+
+    .badge-secure {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,.18);
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: .75rem;
+      margin-top: 10px;
+    }
+
+    .card-body {
+      padding: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: .82rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-size: .95rem;
+      color: #111827;
+      transition: border-color .2s, box-shadow .2s;
+      background: #fafafa;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #6c3ff5;
+      box-shadow: 0 0 0 3px rgba(108,63,245,.15);
+      background: #fff;
+    }
+
+    .amount-wrap {
+      position: relative;
+    }
+
+    .amount-wrap span {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-weight: 700;
+      color: #6c3ff5;
+      font-size: 1rem;
+    }
+
+    .amount-wrap input {
+      padding-left: 30px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1.5px solid #f3f4f6;
+      margin: 22px 0;
+    }
+
+    .btn-pay {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #6c3ff5 0%, #4b2ecf 100%);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: .4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity .2s, transform .1s;
+    }
+
+    .btn-pay:hover { opacity: .92; }
+    .btn-pay:active { transform: scale(.98); }
+    .btn-pay:disabled { opacity: .6; cursor: not-allowed; }
+
+    .spinner {
+      display: none;
+      width: 18px; height: 18px;
+      border: 2.5px solid rgba(255,255,255,.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .footer-note {
+      text-align: center;
+      font-size: .78rem;
+      color: #9ca3af;
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .error-msg {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #b91c1c;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: .86rem;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="rgba(255,255,255,0.2)"/>
+          <path d="M8 16a8 8 0 1 1 16 0A8 8 0 0 1 8 16Z" fill="rgba(255,255,255,0.9)"/>
+          <path d="M13 16l2.5 2.5L19 13" stroke="#6c3ff5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1>EaseBuzz Payments</h1>
+      </div>
+      <p>Complete your payment securely</p>
+      <div class="badge-secure">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        256-bit SSL Secured
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="error-msg" id="errorMsg"></div>
+
+      <form id="paymentForm" action="/pay" method="POST">
+        <div class="row">
+          <div class="form-group">
+            <label for="firstname">First Name</label>
+            <input type="text" id="firstname" name="firstname" placeholder="John" required />
+          </div>
+          <div class="form-group">
+            <label for="lastname">Last Name</label>
+            <input type="text" id="lastname" name="lastname" placeholder="Doe" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="john@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="9876543210" maxlength="10" required />
+        </div>
+
+        <div class="form-group">
+          <label for="productinfo">Product / Description</label>
+          <input type="text" id="productinfo" name="productinfo" placeholder="e.g. Premium Subscription" required />
+        </div>
+
+        <div class="form-group">
+          <label for="amount">Amount (INR)</label>
+          <div class="amount-wrap">
+            <span>₹</span>
+            <input type="number" id="amount" name="amount" placeholder="0.00" min="1" step="0.01" required />
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <button type="submit" class="btn-pay" id="payBtn">
+          <span id="btnText">Pay Securely</span>
+          <div class="spinner" id="spinner"></div>
+        </button>
+      </form>
+
+      <div class="footer-note">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Powered by EaseBuzz &mdash; PCI DSS Compliant
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('paymentForm').addEventListener('submit', function(e) {
+      const btn = document.getElementById('payBtn');
+      const spinner = document.getElementById('spinner');
+      const btnText = document.getElementById('btnText');
+      btn.disabled = true;
+      spinner.style.display = 'block';
+      btnText.textContent = 'Redirecting...';
+    });
+  </script>
+</body>
+</html>
